@@ -136,11 +136,22 @@ class SupplyChainContractTests(unittest.TestCase):
 
     def test_cvbot_pins_alpine_openssl_security_update(self) -> None:
         dockerfile = DOCKERFILE.read_text(encoding="utf-8")
-        self.assertIn("ARG OPENSSL_APK_VERSION=3.5.9-r0", dockerfile)
+        self.assertIn("ARG OPENSSL_APK_VERSION=3.5.10-r0", dockerfile)
         self.assertIn("apk add --no-cache --upgrade", dockerfile)
         self.assertIn('"libcrypto3=${OPENSSL_APK_VERSION}"', dockerfile)
         self.assertIn('"libssl3=${OPENSSL_APK_VERSION}"', dockerfile)
         self.assertNotIn("apk upgrade", dockerfile)
+
+    def test_runtime_pins_alpine_busybox_and_sqlite_security_updates(self) -> None:
+        for path in (DOCKERFILE, SIMPLE_DOCKERFILE):
+            with self.subTest(path=path.name):
+                dockerfile = path.read_text(encoding="utf-8")
+                self.assertIn("ARG BUSYBOX_APK_VERSION=1.37.0-r32", dockerfile)
+                self.assertIn("ARG SQLITE_APK_VERSION=3.54.1-r0", dockerfile)
+                for package in ("busybox", "busybox-binsh", "ssl_client"):
+                    self.assertIn(f'"{package}=${{BUSYBOX_APK_VERSION}}"', dockerfile)
+                self.assertIn('"sqlite-libs=${SQLITE_APK_VERSION}"', dockerfile)
+                self.assertIn("apk add --no-cache --upgrade", dockerfile)
 
     def test_cvbot_is_non_root_read_only_and_capability_free(self) -> None:
         dockerfile = DOCKERFILE.read_text(encoding="utf-8")

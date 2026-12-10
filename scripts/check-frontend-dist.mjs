@@ -9,9 +9,9 @@ const manifest = JSON.parse(await readFile(resolve(root, "frontend-dist-manifest
 const HASHED = /\.[0-9a-f]{12}\.(?:mjs|js|css|json|webp)$/;
 
 const approvedCvSha256 = Object.freeze({
-  "Andris_Rozkalns_CV_EN.pdf": "1c2867c71bff309aa6fbc26920acbdcd7f6033dc7ab760e09be7ba8f69e2d9fb",
-  "Andris_Rozkalns_Lebenslauf_de.pdf": "c125d9bcb5148270d38d6cedf0bb476e81ca6059649800e7aba8fd45a15dacff",
-  "Andris_Rozkalns_CV_LV.pdf": "5c126a632e3584139ff69ec27cbb6e10379c5d38b33ffdb1d4baf863213d8d2a"
+  "Andris_Rozkalns_CV_EN.pdf": "98576980df23e65017396d09b37fd6fc33110ab5d7b8cbedab1955af7e83c8e1",
+  "Andris_Rozkalns_Lebenslauf_de.pdf": "d409a836beb5a769e3699edb45cb2ed5f67fd4954231beba62898450d49ad7ee",
+  "Andris_Rozkalns_CV_LV.pdf": "d57d95408fa451bf80b7616894c97aa57029cd3adc6ddc2029fc8a81c9143d1c"
 });
 for (const [filename, expectedDigest] of Object.entries(approvedCvSha256)) {
   const authored = await readFile(resolve(root, "frontend", "cv-pdfs", filename));
