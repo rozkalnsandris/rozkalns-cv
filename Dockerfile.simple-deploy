@@ -4,6 +4,8 @@ ARG APP_UID=10001
 ARG APP_GID=10001
 ARG NGINX_APK_VERSION=1.30.8-r2
 ARG OPENSSL_APK_VERSION=3.5.10-r0
+ARG BUSYBOX_APK_VERSION=1.37.0-r32
+ARG SQLITE_APK_VERSION=3.54.1-r0
 ARG LIBUUID_APK_VERSION=2.42.3-r1
 
 LABEL org.opencontainers.image.source="https://github.com/rozkalnsandris/rozkalns-cv"
@@ -19,6 +21,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apk add --no-cache --upgrade \
+      "busybox=${BUSYBOX_APK_VERSION}" \
+      "busybox-binsh=${BUSYBOX_APK_VERSION}" \
+      "ssl_client=${BUSYBOX_APK_VERSION}" \
+      "sqlite-libs=${SQLITE_APK_VERSION}" \
       "nginx=${NGINX_APK_VERSION}" \
       "libcrypto3=${OPENSSL_APK_VERSION}" \
       "libssl3=${OPENSSL_APK_VERSION}" \
